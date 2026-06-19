@@ -1,0 +1,137 @@
+:root {
+  --bg: #0b0d10;
+  --panel: #1b1f24;
+  --ink: #c7d0d9;
+  --accent: #9bbc0f;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background:
+    radial-gradient(circle at 50% 0%, #15202b 0%, var(--bg) 70%);
+  color: var(--ink);
+  font-family: "Courier New", monospace;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overflow: hidden;
+}
+
+#shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+}
+
+#screen-wrap {
+  position: relative;
+  line-height: 0;
+  border-radius: 10px;
+  padding: 14px;
+  background: linear-gradient(160deg, #3a4a5a, #20262d);
+  box-shadow:
+    0 0 0 2px #11161c,
+    0 18px 40px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+#screen {
+  display: block;
+  /* internal resolution is 160x144; scale up crisply */
+  width: min(92vw, 480px);
+  height: auto;
+  aspect-ratio: 160 / 144;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #9bbc0f;
+  border-radius: 4px;
+}
+
+#scanlines {
+  position: absolute;
+  inset: 14px;
+  border-radius: 4px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0px,
+    rgba(0,0,0,0) 2px,
+    rgba(0,0,0,0.10) 3px
+  );
+  mix-blend-mode: multiply;
+  opacity: .5;
+}
+
+#hud {
+  max-width: 480px;
+  text-align: center;
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .3px;
+  opacity: .8;
+}
+
+.hint strong { color: var(--accent); }
+
+/* ---------- Touch controls ---------- */
+#touch-controls {
+  display: none;
+  width: min(92vw, 480px);
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.dpad {
+  position: relative;
+  width: 132px;
+  height: 132px;
+}
+
+.ab {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.btn {
+  font-family: inherit;
+  font-weight: bold;
+  color: #e8eef2;
+  background: linear-gradient(180deg, #38414b, #20262d);
+  border: 2px solid #11161c;
+  border-radius: 10px;
+  box-shadow: 0 3px 0 #0c1014;
+  cursor: pointer;
+  touch-action: none;
+}
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0c1014; }
+
+.dpad .btn { position: absolute; width: 44px; height: 44px; font-size: 14px; }
+.dpad .up    { left: 44px; top: 0; }
+.dpad .down  { left: 44px; top: 88px; }
+.dpad .left  { left: 0; top: 44px; }
+.dpad .right { left: 88px; top: 44px; }
+
+.ab .btn {
+  width: 56px; height: 56px; border-radius: 50%; font-size: 18px;
+}
+.ab .a { background: linear-gradient(180deg, #d24b4b, #8e2b2b); }
+.ab .b { background: linear-gradient(180deg, #4b6ad2, #2b3e8e); }
+
+/* show touch controls on coarse pointers */
+@media (pointer: coarse) {
+  #touch-controls { display: flex; }
+  .hint { display: none; }
+}

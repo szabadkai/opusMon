@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Voltail — A GBC-style Monster Adventure</title>
+  <meta name="description" content="A Pokémon Yellow style browser RPG with GBC pixel art and chiptune music." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="shell">
+    <div id="screen-wrap">
+      <canvas id="screen" width="160" height="144"></canvas>
+      <div id="scanlines"></div>
+    </div>
+
+    <div id="hud">
+      <p class="hint">
+        <strong>Move:</strong> Arrows / WASD &nbsp;·&nbsp;
+        <strong>Confirm:</strong> Z / Enter &nbsp;·&nbsp;
+        <strong>Back:</strong> X / Esc &nbsp;·&nbsp;
+        <strong>Sound:</strong> M
+      </p>
+    </div>
+
+    <!-- On-screen controls for touch devices -->
+    <div id="touch-controls" aria-hidden="true">
+      <div class="dpad">
+        <button class="btn up"    data-key="ArrowUp">▲</button>
+        <button class="btn left"  data-key="ArrowLeft">◀</button>
+        <button class="btn right" data-key="ArrowRight">▶</button>
+        <button class="btn down"  data-key="ArrowDown">▼</button>
+      </div>
+      <div class="ab">
+        <button class="btn b" data-key="x">B</button>
+        <button class="btn a" data-key="z">A</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/gfx.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
